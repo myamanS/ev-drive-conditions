@@ -1,0 +1,47 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ev-spark
+  namespace: ev-drive
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: ev-spark
+  template:
+    metadata:
+      labels:
+        app: ev-spark
+    spec:
+      containers:
+        - name: ev-spark
+          # Docker'daki spark image adın:
+          # docker images çıktısında:
+          # ev_drive_conditions-spark   latest   485c06c8bf0c
+          image: ev_drive_conditions-spark:latest
+          imagePullPolicy: IfNotPresent
+
+          env:
+            - name: PG_HOST
+              value: "ev-postgres"   # K8s içindeki Postgres Service adı
+            - name: PG_PORT
+              value: "5432"
+            - name: PG_DB
+              value: "evdb"
+            - name: PG_USER
+              value: "postgres"
+            - name: PG_PASS
+              value: "m1691"
+
+          # Eğer Dockerfile.spark içinde CMD zaten:
+          #   python -u /app/src/spark_feat_job_incremental.py
+          # ise command gerek yok. Emin olmak istersen açabilirsin:
+          # command: ["python", "-u", "/app/src/spark_feat_job_incremental.py"]
+
+          resources:
+            requests:
+              cpu: "200m"
+              memory: "512Mi"
+            limits:
+              cpu: "1"
+              memory: "1Gi"

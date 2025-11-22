@@ -1,0 +1,39 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ev-producer
+  namespace: ev-drive
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: ev-producer
+  template:
+    metadata:
+      labels:
+        app: ev-producer
+    spec:
+      containers:
+        - name: ev-producer
+          image: ev_drive_conditions-producer:latest   # <-- BURASI ÖNEMLİ
+          imagePullPolicy: IfNotPresent                # <-- local image'i kullan
+
+          env:
+            - name: PG_HOST
+              value: "ev-postgres"
+            - name: PG_PORT
+              value: "5432"
+            - name: PG_DB
+              value: "evdb"
+            - name: PG_USER
+              value: "postgres"
+            - name: PG_PASS
+              value: "m1691"
+
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "256Mi"
+            limits:
+              cpu: "500m"
+              memory: "512Mi"

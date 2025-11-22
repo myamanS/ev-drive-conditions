@@ -1,0 +1,18 @@
+FROM python:3.11-slim
+
+WORKDIR /app
+
+# Java (Spark için şart) - Debian trixie'de default-jre-headless → OpenJDK 21
+RUN apt-get update && apt-get install -y \
+    default-jre-headless \
+ && rm -rf /var/lib/apt/lists/*
+
+# (İstersen debug için)
+# RUN java -version
+
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+
+COPY src/ ./src
+
+CMD ["python", "src/spark_feat_job_incremental.py"]

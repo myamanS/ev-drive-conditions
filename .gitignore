@@ -1,0 +1,47 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.env
+*.env
+
+# Virtual environments
+venv/
+venv-*/
+.env/
+
+# VSCode
+.vscode/
+
+# Logs
+*.log
+
+# Temp files
+*.tmp
+*.sqlite
+*.db
+
+# Docker
+**/tmp/
+**/__pycache__/
+**/*.pid
+
+# OS
+.DS_Store
+
+# Keys (extremely important)
+*.key
+*.pem
+*.crt
+
+# compiled
+*.so
+*.exe
+*.dll
+
+# spark
+spark-warehouse/
+
+# Kubernetes local
+*.yaml.bak
